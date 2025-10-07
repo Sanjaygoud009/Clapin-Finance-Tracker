@@ -1,0 +1,39 @@
+<header class="bg-yellow-500 shadow-md">
+  <div class="container mx-auto px-6 py-3 flex items-center justify-between flex-wrap">
+    <a href="/" class="flex items-center text-white text-xl font-bold mb-2 md:mb-0">
+      <img src="/images/logo.png" alt="Clap-IN Logo" class="h-12 w-12 mr-3 rounded-full object-cover">
+      Clap-IN Finance Tracker
+    </a>
+
+    <div class="flex items-center flex-wrap md:flex-nowrap justify-center md:justify-end flex-grow md:flex-grow-0 mb-2 md:mb-0">
+      <nav class="flex items-center space-x-2 flex-wrap justify-center gap-2">
+        <a href="/members" class="nav-link px-3 py-2 rounded-md font-medium text-gray-800 hover:bg-yellow-600 hover:text-white transition-colors duration-200 <%= locals.currentPage === 'members' ? 'bg-yellow-600 text-white shadow-sm' : '' %>">
+          Member Registration
+        </a>
+        <a href="/funds" class="nav-link px-3 py-2 rounded-md font-medium text-gray-800 hover:bg-yellow-600 hover:text-white transition-colors duration-200 <%= locals.currentPage === 'funds' ? 'bg-yellow-600 text-white shadow-sm' : '' %>">
+          Club Funds
+        </a>
+        <a href="/contact" class="nav-link px-3 py-2 rounded-md font-medium text-gray-800 hover:bg-yellow-600 hover:text-white transition-colors duration-200 <%= locals.currentPage === 'contact' ? 'bg-yellow-600 text-white shadow-sm' : '' %>">
+          Contact Treasurer
+        </a>
+      </nav>
+    </div>
+
+    <% if (locals.isAdmin) { %>
+    <a href="#" onclick="logout()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded shadow-md transition-colors duration-200 flex items-center ml-auto">
+      <i class="fa fa-sign-out-alt mr-2"></i> Admin Logout
+    </a>
+    <% } else { %>
+    <a href="/login" class="bg-white hover:bg-gray-100 text-yellow-800 font-bold py-2 px-4 rounded shadow-md transition-colors duration-200 flex items-center ml-auto" id="adminLoginBtn">
+      <i class="fa fa-arrow-right-to-bracket mr-2"></i> Admin Login
+    </a>
+    <% } %>
+  </div>
+</header>
+<script>
+  // Simple logout function to clear the cookie and reload the page
+  function logout() {
+    document.cookie = "token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC";
+    window.location.href = '/';
+  }
+</script>

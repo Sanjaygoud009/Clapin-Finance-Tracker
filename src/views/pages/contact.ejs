@@ -1,0 +1,31 @@
+<section class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-md border border-yellow-300 mt-8 mb-8 text-center">
+  <div class="flex items-baseline justify-center mb-6 border-b pb-4 border-gray-200">
+    <i class="fa fa-user-tie text-yellow-500 text-3xl mr-3"></i>
+    <h2 class="text-2xl font-bold text-gray-800">Contact Treasurer</h2>
+  </div>
+
+ <div class="space-y-4 text-left max-w-md mx-auto">
+  <h3 class="text-xl font-semibold text-gray-800 text-center">
+    <%= treasurer.name.replace('-', '').trim() %> - Club Treasurer
+  </h3>
+
+  <!-- Email Row -->
+  <div class="flex items-center">
+    <i class="fa fa-envelope text-yellow-500 w-6 text-center mr-2"></i>
+    <span class="w-20 text-gray-700 font-medium">Email:</span>
+    <a href="mailto:<%= treasurer.email %>" class="text-yellow-700 hover:underline">
+      <%= treasurer.email %>
+    </a>
+  </div>
+
+  <!-- Phone Row -->
+  <div class="flex items-center">
+    <i class="fa fa-phone text-yellow-500 w-6 text-center mr-2"></i>
+    <span class="w-20 text-gray-700 font-medium">Phone:</span>
+    <a href="tel:<%= treasurer.phone %>" class="text-yellow-700 hover:underline">
+      <%= treasurer.phone %>
+    </a>
+  </div>
+</div>
+
+</section>

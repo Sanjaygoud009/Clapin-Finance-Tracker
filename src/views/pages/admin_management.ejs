@@ -1,0 +1,92 @@
+<main class="flex-grow container mx-auto px-4 py-6">
+  <section class="bg-yellow-50 min-h-screen py-12">
+    <div class="max-w-md mx-auto bg-white shadow-lg rounded-lg p-8 border border-yellow-200 font-poppins">
+      <h2 class="text-2xl font-bold text-center text-yellow-700 mb-6">Admin Management</h2>
+      <% if (typeof error !== 'undefined') { %>
+        <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm text-center">
+          <%= error %>
+        </div>
+      <% } %>
+      <form id="createAdminForm" class="space-y-4 mb-8">
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="email" name="email" required
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm">
+        </div>
+        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-md">
+          Send Invitation
+        </button>
+      </form>
+      <form id="updateTreasurerForm" class="space-y-4">
+        <div>
+          <label for="treasurerName" class="block text-sm font-medium text-gray-700">Name</label>
+          <input type="text" id="treasurerName" name="name" required
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
+            value="<%= locals.treasurer.name %>">
+        </div>
+        <div>
+          <label for="treasurerEmail" class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="treasurerEmail" name="email" required
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
+            value="<%= locals.treasurer.email %>">
+        </div>
+        <div>
+          <label for="treasurerPhone" class="block text-sm font-medium text-gray-700">Phone</label>
+          <input type="text" id="treasurerPhone" name="phone" required
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm"
+            value="<%= locals.treasurer.phone %>">
+        </div>
+        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-md">
+          Update Treasurer Info
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  document.getElementById('createAdminForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const token = document.cookie.split('; ').find(row => row.startsWith('token=')).split('=')[1];
+    const email = document.getElementById('email').value;
+    try {
+      const res = await fetch('/api/admin/create-admin', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-auth-token': token
+        },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      alert(data.msg || 'Failed to send invitation');
+      if (res.ok) window.location.reload();
+    } catch (err) {
+      console.error('Create admin error:', err);
+      alert('Network error');
+    }
+  });
+
+  document.getElementById('updateTreasurerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const token = document.cookie.split('; ').find(row => row.startsWith('token=')).split('=')[1];
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+    try {
+      const res = await fetch('/api/treasurer', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-auth-token': token
+        },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      alert(result.message || 'Update failed');
+      if (res.ok) window.location.reload();
+    } catch (err) {
+      console.error('Update treasurer error:', err);
+      alert('Network error');
+    }
+  });
+</script>

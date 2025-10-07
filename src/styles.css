@@ -1,0 +1,397 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base Styles & Typography */
+body {
+    font-family: 'Poppins', 'Segoe UI', Arial, sans-serif; /* Applied Poppins font */
+    background-color: #fcfbf6; /* Very light yellow for body background, matching Vercel */
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Mimic Tailwind's `container` and `mx-auto` */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* px-4 (approx 16px) */
+    padding-right: 1rem; /* px-4 (approx 16px) */
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+/* Spacing and Layout Utilities (mimicking Tailwind) */
+.p-2 { padding: 0.5rem; } /* 8px */
+.p-3 { padding: 0.75rem; } /* 12px */
+.p-4 { padding: 1rem; } /* 16px */
+.p-6 { padding: 1.5rem; } /* 24px */
+.pb-4 { padding-bottom: 1rem; }
+.pt-4 { padding-top: 1rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; } /* New for header */
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } /* New for nav links */
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; } /* New for header container */
+.mb-2 { margin-bottom: 0.5rem; } /* New for mobile stacking */
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mt-1 { margin-top: 0.25rem; } /* 4px */
+.mt-4 { margin-top: 1rem; } /* 16px */
+.mt-8 { margin-top: 2rem; } /* 32px */
+.ml-4 { margin-left: 1rem; } /* New for admin button */
+.mr-1 { margin-right: 0.25rem; } /* 4px, for icons */
+.mr-2 { margin-right: 0.5rem; } /* 8px, for icons */
+.mr-3 { margin-right: 0.75rem; } /* 12px, for icon/text alignment */
+.mr-4 { margin-right: 1rem; } /* 16px, for contact info */
+.ml-auto { margin-left: auto; } /* Added for pushing elements to the right */
+
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+.w-full { width: 100%; }
+.h-10 { height: 2.5rem; } /* For logo */
+.w-10 { width: 2.5rem; } /* For logo */
+.object-cover { object-fit: cover; } /* For logo */
+.max-w-4xl { max-width: 56rem; /* approx 896px */ }
+.max-w-6xl { max-width: 72rem; /* approx 1152px */ }
+.max-w-xl { max-width: 36rem; /* New for contact card */ }
+
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; } /* New for centered contact info */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.md\:grid-cols-2 { /* For screens wider than 768px */
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.lg\:grid-cols-3 { /* New for larger screens on forms */
+    @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+.gap-4 { gap: 1rem; } /* 16px */
+.col-span-1 { grid-column: span 1 / span 1; } /* Explicit column span */
+.md\:col-span-2 { /* For screens wider than 768px */
+    @media (min-width: 768px) {
+        grid-column: span 2 / span 2;
+    }
+}
+.lg\:col-span-3 { /* For screens wider than 1024px */
+    @media (min-width: 1024px) {
+        grid-column: span 3 / span 3;
+    }
+}
+.col-span-full { grid-column: span 12 / span 12; } /* For 1-column layout, spans full width */
+.overflow-x-auto { overflow-x: auto; }
+.min-w-full { min-width: 100%; }
+
+
+/* Colors (Refined to match Vercel screenshots more closely) */
+.bg-white { background-color: #fff; }
+.bg-gray-50 { background-color: #f9fafb; }
+.bg-gray-100 { background-color: #f3f4f6; }
+.bg-gray-200 { background-color: #e5e7eb; }
+.bg-yellow-50 { background-color: #fffdf5; } /* Used for table headers */
+.bg-yellow-100 { background-color: #fffbea; } /* Used for Batch titles and some backgrounds */
+.bg-yellow-300 { background-color: #ffe082; } /* Border color */
+.bg-yellow-500 { background-color: #fecf00; /* Main strong yellow, more like Vercel header */ }
+.hover\:bg-yellow-600:hover { background-color: #e6bb00; } /* Darker yellow on hover for navigation */
+.text-gray-700 { color: #4b5563; }
+.text-gray-800 { color: #2d3748; } /* Slightly darker gray for text */
+.text-gray-900 { color: #1a202c; }
+.text-yellow-500 { color: #fecf00; } /* Matches main yellow */
+.text-yellow-700 { color: #f5b000; } /* Darker yellow for text */
+.text-yellow-800 { color: #d69e00; } /* Even darker yellow for text */
+.text-white { color: #fff; }
+.text-green-600 { color: #16a34a; }
+.text-red-100 { background-color: #fee2e2; } /* For pending row */
+.text-red-600 { color: #dc2626; }
+.hover\:text-yellow-600:hover { color: #fff; /* text-white for hover on tabs */ }
+
+
+/* Borders & Shadows (Refined for more subtle Vercel look) */
+.border { border-width: 1px; border-style: solid; }
+.border-b { border-bottom-width: 1px; }
+.border-gray-200 { border-color: #e5e7eb; }
+.border-gray-300 { border-color: #d1d5db; }
+.border-yellow-300 { border-color: #ffe082; }
+.rounded { border-radius: 0.25rem; } /* 4px */
+.rounded-md { border-radius: 0.375rem; } /* 6px */
+.rounded-lg { border-radius: 0.5rem; } /* 8px */
+.rounded-full { border-radius: 9999px; } /* For circular logo */
+.rounded-t-lg { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
+.shadow-sm { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+.shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.07); } /* More prominent shadow */
+.transition-colors { transition-property: background-color, border-color, color, fill, stroke; }
+.duration-200 { transition-duration: 0.2s; }
+
+
+/* Text Styles */
+.text-sm { font-size: 0.875rem; } /* 14px */
+.text-base { font-size: 1rem; } /* 16px */
+.text-lg { font-size: 1.125rem; } /* New for contact info */
+.text-xl { font-size: 1.25rem; } /* 20px */
+.text-2xl { font-size: 1.5rem; } /* 24px */
+.text-3xl { font-size: 1.875rem; } /* New for icon alignment */
+.font-medium { font-weight: 500; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.uppercase { text-transform: uppercase; }
+.tracking-wider { letter-spacing: 0.05em; }
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.whitespace-nowrap { white-space: nowrap; }
+
+
+/* Input/Button Styles */
+.block { display: block; }
+.w-full { width: 100%; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+
+/* Input fields (text, number, date, email, select, textarea) */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+select,
+textarea {
+    border: 1px solid #cbd5e0; /* border-gray-300 */
+    border-radius: 0.375rem; /* rounded-md */
+    padding: 0.5rem 0.75rem; /* p-2 and px-3 */
+    width: 100%; /* w-full */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    background-color: #fff; /* Ensure white background for inputs */
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #fecf00; /* focus:border-yellow-500 */
+    box-shadow: 0 0 0 3px rgba(254, 207, 0, 0.2); /* focus:ring-yellow-500 */
+}
+
+/* General button styles */
+button {
+    cursor: pointer;
+    font-weight: 700; /* font-bold */
+    border: none;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+    display: flex; /* For icons inside buttons */
+    align-items: center; /* For icons inside buttons */
+    justify-content: center; /* For centered text/icons */
+}
+
+/* Specific button styles (like Admin Login, Add Member) */
+.bg-white { background-color: #fff; }
+.hover\:bg-gray-100:hover { background-color: #f3f4f6; } /* Hover for Admin Login */
+.text-yellow-800 { color: #d69e00; } /* Text for Admin Login */
+
+
+/* Header */
+header {
+    background-color: #fecf00; /* Main strong yellow for header, like Vercel */
+    border-bottom: none; /* No border needed if background is solid */
+    padding: 0.75rem 0; /* py-3 */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.07); /* shadow-md */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header a {
+    text-decoration: none;
+}
+
+/* Navigation Links in Header (styled as tabs/buttons) */
+nav a {
+    text-decoration: none;
+    font-weight: 500; /* font-medium */
+    color: #2d3748; /* text-gray-800 */
+    padding: 0.5rem 0.75rem; /* px-3 py-2 */
+    border-radius: 0.375rem; /* rounded-md */
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+nav a:hover {
+    background-color: #e6bb00; /* hover:bg-yellow-600 */
+    color: #fff; /* hover:text-white */
+}
+
+/* Styles for active navigation link (applied dynamically by EJS) */
+.bg-yellow-600 { background-color: #e6bb00; }
+.text-white { color: #fff; }
+
+
+/* Main content area padding/margins (refined) */
+main.container {
+    padding-top: 3rem; /* More space from header */
+    padding-bottom: 3rem; /* More space at bottom */
+}
+
+
+/* Section Titles (e.g., Member Registration, Contact Treasurer) */
+h2 {
+    font-size: 1.875rem; /* text-2xl */
+    font-weight: 700; /* font-bold */
+    color: #2d3748; /* text-gray-800 */
+    margin-bottom: 1.5rem; /* mb-6 */
+    padding-bottom: 1rem; /* pb-4 */
+    border-bottom: 1px solid #e5e7eb; /* border-b border-gray-200 */
+    display: flex;
+    align-items: center;
+}
+
+/* Styles for h3 elements (Batch titles, Contact Treasurer name) */
+h3 {
+    font-size: 1.25rem; /* text-xl */
+    font-weight: 600; /* font-semibold */
+    color: #f5b000; /* text-yellow-700 */
+    background-color: #fffbea; /* bg-yellow-100 */
+    padding: 0.75rem; /* p-3 */
+    border-top-left-radius: 0.5rem; /* rounded-t-lg */
+    border-top-right-radius: 0.5rem; /* rounded-t-lg */
+    margin-bottom: 1rem; /* mb-4 */
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); /* shadow-sm */
+}
+
+/* Table specific styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+}
+
+th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border: 1px solid #f1f1f1;
+}
+
+th {
+    background-color: #fffdf5; /* bg-yellow-50 */
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.overflow-x-auto { overflow-x: auto; }
+.min-w-full { min-w: 100%; }
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border: 1px solid #e5e7eb;
+}
+.bg-red-100 { background-color: #fee2e2; }
+.text-sm { font-size: 0.875rem; }
+.text-lg { font-size: 1.125rem; } /* Specific for contact page text */
+.text-green-600 { color: #16a34a; }
+.text-red-600 { color: #dc2626; }
+.font-semibold { font-weight: 600; }
+.font-medium { font-weight: 500; }
+.whitespace-nowrap { white-space: nowrap; }
+
+/* Responsive Media Queries */
+/* Mobile First Adjustments (up to 767px) */
+@media (max-width: 767px) {
+    /* Hide desktop-only elements */
+    .md\:flex { display: none; }
+
+    /* Adjust main header container for stacking */
+    header .container.flex {
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 0.5rem; /* Adjust padding if needed */
+    }
+
+    /* Adjust brand/logo for mobile */
+    header .flex.items-center.text-white.text-xl.font-bold {
+        width: 100%; /* Take full width */
+        justify-content: center; /* Center brand */
+        margin-bottom: 0.5rem; /* Space below brand */
+    }
+
+    /* Navigation for mobile */
+    nav.flex.items-center.space-x-2 { /* Target the specific nav */
+        width: 100%; /* Take full width */
+        justify-content: center; /* Center nav links */
+        flex-wrap: wrap; /* Allow links to wrap */
+        gap: 0.5rem; /* Space between wrapped links */
+        margin-bottom: 0.5rem; /* Space below nav */
+    }
+    nav a {
+        padding: 0.4rem 0.6rem; /* Smaller padding for mobile nav links */
+        font-size: 0.8rem; /* Smaller font size */
+    }
+
+    /* Admin Login button for mobile */
+    #adminLoginBtn {
+        width: 100%; /* Make button full width */
+        margin-left: 0; /* Remove auto margin */
+        margin-top: 0.5rem; /* Space from nav */
+    }
+
+    /* General container padding for mobile */
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Medium screens (768px and up) */
+@media (min-width: 768px) {
+    /* Show desktop-only elements */
+    .md\:flex { display: flex !important; }
+
+    /* Reset mobile-specific flex-direction */
+    header .container.flex {
+        flex-direction: row;
+    }
+
+    /* Ensure specific elements are correctly positioned on desktop */
+    header .flex.items-center.text-white.text-xl.font-bold {
+        width: auto; /* Reset width */
+        justify-content: flex-start; /* Reset justify */
+        margin-bottom: 0; /* Reset margin */
+    }
+
+    nav.flex.items-center.space-x-2 {
+        flex-grow: 0; /* Reset flex-grow */
+        justify-content: flex-start; /* Reset justify */
+        margin-bottom: 0; /* Reset margin */
+        order: unset; /* Ensure natural order */
+    }
+
+    #adminLoginBtn {
+        margin-left: auto; /* Push to far right */
+        width: auto; /* Reset width */
+        margin-top: 0; /* Reset margin */
+    }
+
+    /* General desktop grid/text adjustments */
+    .md\:text-base { font-size: 1rem; }
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Large screens (1024px and up) */
+@media (min-width: 1024px) {
+    .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lg\:col-span-3 { grid-column: span 3 / span 3; }
+}

@@ -1,0 +1,86 @@
+<main class="flex-grow container mx-auto px-4 py-6">
+  <section class="bg-yellow-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full bg-white shadow-lg rounded-lg p-8 border border-yellow-200 font-poppins">
+      <h2 class="text-2xl font-bold text-center text-yellow-700 mb-6">Admin Login</h2>
+      <% if (typeof error !== 'undefined') { %>
+        <div class="bg-red-100 text-red-700 p-2 rounded mb-4 text-sm text-center">
+          <%= error %>
+        </div>
+      <% } %>
+      <form id="loginForm" action="/api/auth/login" method="POST" class="space-y-4">
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="email" name="email" required
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm">
+        </div>
+        <div class="relative">
+          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <input type="password" id="password" name="password" required
+            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm pr-10">
+          <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500">
+            <i data-lucide="eye" id="eyeIcon"></i>
+          </button>
+        </div>
+        <div class="text-right mt-1">
+          <a href="/forgot-password" class="text-sm text-yellow-600 hover:underline">Forgot Password?</a>
+        </div>
+        <button type="submit" id="loginBtn"
+          class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded-md shadow-md">
+          Login
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  lucide.createIcons();
+  const toggleBtn = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+  toggleBtn.addEventListener('click', function () {
+    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+    passwordInput.setAttribute('type', type);
+    toggleBtn.innerHTML = type === 'password' ? '<i data-lucide="eye" id="eyeIcon"></i>' : '<i data-lucide="eye-off" id="eyeIcon"></i>';
+    lucide.createIcons();
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const errorDiv = document.querySelector('.bg-red-100') || document.createElement('div');
+    errorDiv.className = 'bg-red-100 text-red-700 p-2 rounded mb-4 text-sm text-center';
+    const loginBtn = document.getElementById('loginBtn');
+    loginBtn.disabled = true;
+    loginBtn.textContent = 'Logging in...';
+    errorDiv.style.display = 'none';
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Login';
+
+      if (res.ok) {
+        window.location.href = '/members';
+      } else {
+        errorDiv.textContent = result.msg || 'Invalid Credentials';
+        errorDiv.style.display = 'block';
+        document.querySelector('form').prepend(errorDiv);
+      }
+    } catch (err) {
+      console.error('Login error:', err);
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Login';
+      errorDiv.textContent = 'Network error';
+      errorDiv.style.display = 'block';
+      document.querySelector('form').prepend(errorDiv);
+    }
+  });
+</script>
